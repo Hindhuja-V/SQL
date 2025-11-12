@@ -1,0 +1,21 @@
+CREATE DATABASE shop;
+USE shop;
+CREATE TABLE orders(
+    order_id INT PRIMARY KEY,
+    customer_id VARCHAR(10),
+    order_date DATE,
+    amount DECIMAL(10,2)
+);
+INSERT INTO orders (order_id, customer_id, order_date, amount) VALUES
+(101, 'C001', '2025-10-10', 500),
+(102, 'C002', '2025-10-12', 800),
+(103, 'C001', '2025-10-13', 300),
+(104, 'C001', '2025-10-20', 250),
+(105, 'C001', '2025-10-28', 450),
+(106, 'C002', '2025-10-29', 600),
+(107, 'C003', '2025-10-05', 700),
+(108, 'C003', '2025-10-15', 400);
+SELECT customer_id FROM orders
+WHERE order_date >= CURRENT_DATE - INTERVAL 30 DAY
+GROUP BY customer_id
+HAVING COUNT(*) > 3;
